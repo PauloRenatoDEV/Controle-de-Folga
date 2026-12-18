@@ -980,4 +980,67 @@ document.getElementById('confirmDeleteBtn').onclick = () => {
 
   renderCalendar();
 
-  showF
+  showFeedback(
+    "Tudo apagado!",
+    "Todas as marcações foram removidas com sucesso.",
+    "success"
+  );
+};
+
+
+    // CANCELAR EXCLUSÃO
+
+    document.getElementById('cancelDeleteBtn').onclick = () => {
+      modalConfirm.classList.remove('active');
+    };
+
+    // FECHAR MODAIS AO CLICAR FORA
+
+    window.onclick = e => {
+
+      if (e.target === modal) {
+        closeModal();
+      }
+
+      if (e.target === modalConfirm) {
+        modalConfirm.classList.remove('active');
+      }
+
+    };
+
+    // COPIAR CHAVE PIX
+
+    
+document.getElementById('pixBtn').onclick = () => {
+
+  navigator.clipboard.writeText(
+    "9d506c3e-6a7e-4b52-863f-a34e64b6651c"
+  ).then(() => {
+
+    showFeedback(
+      "PIX copiado!",
+      "A chave PIX foi copiada com sucesso.",
+      "success"
+    );
+
+  }).catch(() => {
+
+    showFeedback(
+      "Erro ao copiar",
+      "Não foi possível copiar a chave PIX. Verifique as permissões do navegador.",
+      "error"
+    );
+
+  });
+
+};
+
+
+    // INICIALIZAR
+
+    renderCalendar();
+
+  </script>
+
+</body>
+</html>
